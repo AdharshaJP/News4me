@@ -222,32 +222,3 @@ use `/api/admin/discussion/*` to restore or remove items; there is no moderator 
 cd backend && pytest            # 319 tests: auth, ranking, learning, dedup, search, editions, isolation, LLM-failure paths
 cd frontend && npm test         # 162 tests: login, register, onboarding, route guards, newspaper, saving, tracking, appearance, threads
 ```
-
-## Deployment (instructions; not yet performed)
-
-1. **Services:** PostgreSQL with pgvector (a *new, empty* database, not the development one), Redis, the API, **one** worker (`python -m app.workers.run`), and the built frontend served on the same domain as `/api`, over HTTPS.
-2. **Settings** (see [.env.example](.env.example)): `APP_ENV=production`, two different `JWT_*` secrets of 32+ characters, `COOKIE_SECURE=true`, `FRONTEND_URL=https://…`, `DATABASE_URL`, `REDIS_URL`, `SMTP_*`, `USE_MOCK_NEWS=false`, `LLM_*`, `EMBEDDING_*`, `OPERATOR_NAME`, `CONTACT_EMAIL`.
-3. **Proxies:** `TRUSTED_PROXY_HOPS` is the number of reverse proxies in front of the API that append to `X-Forwarded-For` (1 for the bundled nginx, 2 with a TLS proxy in front of it). Set too high, visitors can fake their address; at 0 the header is ignored. Do not expose the API port publicly.
-4. **Release:** `alembic upgrade head`. Never run `python -m app.seed` (it refuses in production).
-5. **Check:** `python -m app.preflight` lists what is still unsafe; `python -m app.send_test_email you@yourdomain` proves email works. With `APP_ENV=production` the API and worker refuse to start on unsafe settings or if demo accounts exist.
-6. **Switching embedding model:** `python -m app.reembed` (preview), then `--yes`. The vector column's size is fixed, so settle `EMBEDDING_DIM` before creating the database or add a migration.
-7. **Demo content:** `python -m app.remove_demo` previews; `--yes` deletes the demo accounts and fictional stories, including discussions on those stories. Back up first.
-8. **Before opening up:** complete and get legal review of [LegalPages.tsx](frontend/src/pages/LegalPages.tsx) (`/privacy`, `/terms`), and set up backups with a tested restore.
-
-## Status / known limitations
-
-- **Verified:** 319 backend + 162 frontend tests, frontend production build, live API run on SQLite with seeded data.
-- **Not verified:** Postgres/pgvector at runtime (SQL and migration generated and reviewed, `alembic --sql` output checked, never executed), Docker compose, real LLM/embedding providers, real RSS fetching, Google OAuth, Redis, and a visual check of the UI in a browser.
-- The offline embedder is lexical; rewrites of one story from different outlets can score below the duplicate threshold, so the same event can occasionally appear twice. A real embedding model fixes this.
-- Edition timezone is server‑side (`EDITION_TIMEZONE`, default UTC), not per user.
-- Email/password reset links print to the console unless SMTP is configured.
-
-## Future improvements
-
-Detailed design notes and effort estimates for the next ideas are in [docs/phase-6-design-notes.md](docs/phase-6-design-notes.md).
-
-Per‑user timezones · embedding‑based topic prototypes · story‑level “follow” · push/email delivery of the edition · rate‑limit/abuse dashboards · admin UI for sources · A/B tuning of ranking weights.
-
-## Screenshots
-
-_Add after first run: landing, today's edition (desktop + mobile), What Changed, profile._
