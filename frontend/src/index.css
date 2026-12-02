@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Newspaper themes: RGB triplets so Tailwind opacity modifiers keep working ---- */
+/* Tamil and Devanagari glyphs: none of the Latin theme fonts contain them, so each stack falls back per character.
+   Noto (loaded from Google Fonts on demand) first, then the platform's own Indic fonts. */
+:root,
+[data-theme] {
+  --font-indic-serif: "Noto Serif Tamil", "Noto Serif Devanagari", "Nirmala UI", "Latha", "Kohinoor Devanagari", "Tamil Sangam MN", serif;
+  --font-indic-sans: "Noto Sans Tamil", "Noto Sans Devanagari", "Nirmala UI", "Latha", "Kohinoor Devanagari", "Tamil Sangam MN", sans-serif;
+}
+
+/* Letterpress: ink-blue type and a vermilion "stamp" accent on unbleached paper. Every theme below belongs to this family. */
+:root,
+[data-theme="classic"] {
+  --paper: 239 236 227; --paper-deep: 229 225 213; --paper-edge: 211 206 192; --surface: 247 245 239;
+  --ink: 23 35 58; --ink-soft: 60 74 99; --ink-mute: 91 103 122; --rule: 189 184 168;
+  --accent: 200 57 31; --accent-dark: 163 43 21; --accent-tint: 243 220 211;
+  --font-headline: Fraunces, var(--font-indic-serif), Georgia, serif; --font-body: Newsreader, var(--font-indic-serif), Georgia, serif;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .14 0 0 0 0 .23 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="evening"] {
+  --paper: 15 23 38; --paper-deep: 22 32 51; --paper-edge: 38 50 74; --surface: 19 28 46;
+  --ink: 236 232 220; --ink-soft: 191 196 207; --ink-mute: 142 152 171; --rule: 45 58 85;
+  --accent: 255 122 92; --accent-dark: 255 155 131; --accent-tint: 58 36 32;
+  --font-headline: Fraunces, var(--font-indic-serif), Georgia, serif; --font-body: Newsreader, var(--font-indic-serif), Georgia, serif;
+  --paper-grain: none;
+}
+[data-theme="sepia"] {
+  --paper: 239 227 200; --paper-deep: 229 214 180; --paper-edge: 210 192 154; --surface: 246 237 214;
+  --ink: 58 42 28; --ink-soft: 94 74 54; --ink-mute: 110 90 68; --rule: 203 184 143;
+  --accent: 181 54 28; --accent-dark: 148 40 18; --accent-tint: 238 214 190;
+  --font-headline: Fraunces, var(--font-indic-serif), Georgia, serif; --font-body: Newsreader, var(--font-indic-serif), Georgia, serif;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .14 0 0 0 0 .23 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="modern"] {
+  --paper: 255 255 255; --paper-deep: 242 243 246; --paper-edge: 225 228 235; --surface: 255 255 255;
+  --ink: 15 27 51; --ink-soft: 52 65 89; --ink-mute: 98 110 130; --rule: 222 226 233;
+  --accent: 214 62 36; --accent-dark: 176 45 22; --accent-tint: 252 232 225;
+  --font-headline: Archivo, var(--font-indic-sans), system-ui, sans-serif; --font-body: Archivo, var(--font-indic-sans), system-ui, sans-serif;
+  --paper-grain: none;
+}
+[data-theme="contrast"] {
+  --paper: 255 255 255; --paper-deep: 240 240 240; --paper-edge: 200 200 200; --surface: 255 255 255;
+  --ink: 0 0 0; --ink-soft: 20 20 20; --ink-mute: 70 70 70; --rule: 0 0 0;
+  --accent: 170 20 0; --accent-dark: 120 10 0; --accent-tint: 255 232 228;
+  --font-headline: Newsreader, var(--font-indic-serif), Georgia, serif; --font-body: Newsreader, var(--font-indic-serif), Georgia, serif;
+  --paper-grain: none;
+}
+
+/* ---- Text size: everything is rem-based, so the root size scales the whole paper ---- */
+html[data-text-size="small"] { font-size: 14.5px; }
+html[data-text-size="medium"] { font-size: 16px; }
+html[data-text-size="large"] { font-size: 18.5px; }
+
+@layer base {
+  html {
+    background: rgb(var(--paper));
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image: var(--paper-grain, none);
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-ink;
+    text-wrap: balance;
+  }
+  a {
+    @apply transition-colors;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+}
+
+/* Indic scripts: joined letters break under letter-spacing, and their stacked marks need more line height. */
+:lang(ta),
+:lang(hi) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  line-height: 1.85 !important;
+  font-kerning: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Compact layout is text-first: hide article imagery inside the newspaper only. */
+.layout-compact .news-image { display: none; }
+
+@layer components {
+  .label {
+    @apply font-sans text-[0.6875rem] font-semibold uppercase tracking-label text-ink-mute;
+  }
+  .section-title {
+    @apply font-sans text-[0.75rem] font-semibold uppercase tracking-label text-ink;
+  }
+  .rule {
+    @apply border-t border-rule;
+  }
+  /* Letterpress rules: a thick line over a thin one. */
+  .rule-heavy {
+    height: 7px;
+    border-top: 3px solid rgb(var(--ink));
+    border-bottom: 1px solid rgb(var(--ink));
+  }
+  .sec-rule {
+    position: relative;
+    border-top: 3px solid rgb(var(--ink));
+    padding-top: 0.6rem;
+  }
+  .sec-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    border-top: 1px solid rgb(var(--ink));
+  }
+  /* An edition stamp, as if pressed on the proof. */
+  .stamp {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border: 2px solid rgb(var(--accent));
+    outline: 1px solid rgb(var(--accent));
+    outline-offset: 2px;
+    color: rgb(var(--accent));
+    font-family: theme("fontFamily.sans");
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: rotate(-2.5deg);
+    white-space: nowrap;
+  }
+  .page-folio {
+    font-family: var(--font-headline);
+    font-style: italic;
+    font-size: 0.875rem;
+    color: rgb(var(--ink-mute));
+  }
+  /* A large first letter on the main story. Not used for Tamil or Hindi, whose joined letters don't suit it. */
+  .dropcap:not(:lang(ta)):not(:lang(hi))::first-letter {
+    float: left;
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: rgb(var(--accent));
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-ink px-5 py-2.5 font-sans text-sm font-medium text-paper transition hover:bg-accent hover:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-transparent px-5 py-2.5 font-sans text-sm font-medium text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input {
+    @apply w-full border border-rule bg-surface px-3.5 py-2.5 font-sans text-[0.9375rem] text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none;
+  }
+  .prose-news {
+    @apply font-text text-[1.0625rem] leading-[1.65] text-ink-soft;
+  }
+  .headline-link {
+    @apply decoration-accent decoration-2 underline-offset-4 hover:underline;
+  }
+}
+
+/* Tamil and Hindi headlines run longer and taller than English ones; keep the lead story from filling the screen. */
+[data-testid="main-story"] h3:lang(ta),
+[data-testid="main-story"] h3:lang(hi) {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1.25;
+}

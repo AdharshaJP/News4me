@@ -1,0 +1,14 @@
+# Never bake secrets or local files into the image
+.env
+.env.*
+**/.env
+**/.env.*
+.neon
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.db
+*.log
+tests

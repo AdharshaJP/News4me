@@ -1,0 +1,9 @@
+# Never bake secrets or local files into the image
+.env
+.env.*
+**/.env
+**/.env.*
+node_modules
+dist
+coverage
+*.log

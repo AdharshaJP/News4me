@@ -1,0 +1,18 @@
+.env
+*.db
+__pycache__/
+.venv/
+node_modules/
+dist/
+.pytest_cache/
+.neon
+logs/
+# any environment file except the example
+.env.*
+!.env.example
+# logs and local leftovers
+*.log
+*.err
+*.tsbuildinfo
+scratch*.py
+frontend/keys.json
